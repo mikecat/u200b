@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Copy U+200B (zero-width space) to your clipboard!">
+<title>U+200B</title>
+<link rel="icon" href="data:image/vnd.microsoft.icon;base64,AAABAAEAEBAQAAEABAAoAQAAFgAAACgAAAAQAAAAIAAAAAEABAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACAAAAAgIAAgAAAAIAAgACAgAAAgICAAMDAwAAAAP8AAP8AAAD//wD/AAAA/wD/AP//AAD///8A//AA//AAD///D/8P8P/w//8P8A/w//D//w8PD/AAD///AP8P8P/w//8P/w/w//D///AA//AAD////////////////////////wAAD/8AD///8P//8P/w////D//w/wD////w//Dw8P//D/8P8A/w//8P/w/w//D///AA//8AD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" sizes="16x16">
+<script>
+"use strict";
+window.addEventListener("DOMContentLoaded", () => {
+	const copyBytton = document.getElementById("copyButton");
+	const copyIndicator = document.getElementById("copyIndicator");
+	let copyIndicatorHideTimerId = null;
+	copyButton.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText("\u200b");
+			if (copyIndicatorHideTimerId !== null) clearTimeout(copyIndicatorHideTimerId);
+			copyIndicator.style.visibility = "visible";
+			copyIndicatorHideTimerId = setTimeout(() => {
+				copyIndicator.style.visibility = "hidden";
+				copyIndicatorHideTimerId = null;
+			}, 1000);
+		} catch (error) {
+			console.error(error);
+			alert("Failed to copy!");
+		}
+	});
+});
+</script>
+</head>
+<body style="text-align: center;">
+<p>Copy U+200B to your clipboard!</p>
+<p><button id="copyButton" type="button" style="font-size: 300%; padding: 0.25em 0.5em;">Copy!</button></p>
+<p><span id="copyIndicator" style="font-size: 200%; visibility: hidden;">Copied!</span></p>
+</body>
+</html>
